@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 320" role="img" aria-labelledby="title desc">
+  <title id="title">XRP Dynasty football crest</title>
+  <desc id="desc">A silver XRP-inspired mark on a navy football shield with red and blue championship accents.</desc>
+  <defs>
+    <linearGradient id="shield" x2="0" y2="1"><stop stop-color="#234d7d"/><stop offset="1" stop-color="#142b4a"/></linearGradient>
+    <linearGradient id="silver" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b8cdeb"/></linearGradient>
+  </defs>
+  <path d="M140 10 260 50v118c0 66-64 116-120 142C84 284 20 234 20 168V50Z" fill="url(#shield)" stroke="#e44d60" stroke-width="5"/>
+  <path d="m140 25 106 36v105c0 56-55 102-106 128-51-26-106-72-106-128V61Z" fill="none" stroke="#80b2ed"/>
+  <path d="M60 134c18-35 48-53 80-53s62 18 80 53c-18 35-48 53-80 53s-62-18-80-53Z" fill="#142b4a" stroke="#80b2ed" stroke-width="2"/>
+  <g fill="none" stroke="url(#silver)" stroke-width="13" stroke-linecap="round">
+    <path d="m91 102 30 29c11 11 27 11 38 0l30-29"/>
+    <path d="m91 168 30-29c11-11 27-11 38 0l30 29"/>
+  </g>
+  <g stroke="#e44d60" stroke-width="3" stroke-linecap="round"><path d="M116 60h48M124 54v12m16-12v12m16-12v12"/></g>
+  <text x="140" y="225" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="37" letter-spacing="7">XRP</text>
+  <text x="140" y="249" text-anchor="middle" fill="#c9e0ff" font-family="Arial,sans-serif" font-weight="700" font-size="13" letter-spacing="4">DYNASTY</text>
+  <path d="m140 264 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#e44d60"/>
+</svg>

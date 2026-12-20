@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142b4a">
+<title>XRP Dynasty · Playoffs</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="xrp-football.svg" type="image/svg+xml">
+<script src="data.js" defer></script>
+<script src="quality.js" defer></script>
+<script src="bracket.js" defer></script>
+<script src="projection-only.js" defer></script>
+<script src="coverage.js" defer></script>
+<script src="finish.js" defer></script>
+<script src="stats.js" defer></script>
+<script src="visual.js" defer></script>
+<script src="team.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to playoff dashboard</a>
+<header class="league-header">
+  <img class="league-crest" src="xrp-football.svg" alt="XRP Dynasty football crest" width="56" height="64">
+  <div><p class="eyebrow">FANTASY FOOTBALL · 2026</p><h1>XRP Dynasty</h1><p>Playoff Central</p></div>
+</header>
+<nav class="section-nav" aria-label="Dashboard sections">
+  <a href="#my-team">My team</a><a href="#bracket">Bracket</a><a href="#rules">How it works</a>
+</nav>
+<main id="main" tabindex="-1">
+  <section id="my-team" class="team-hub" aria-labelledby="hub-heading">
+    <div class="section-heading"><h2 id="hub-heading">My matchup</h2><span class="season-label">8 playoff teams · no byes</span></div>
+    <div class="controls">
+      <label for="team">Choose a team<select id="team" disabled></select></label>
+      <label for="week">Round<select id="week" disabled><option value="15">Week 15 · Quarterfinals</option><option value="16">Week 16 · Semifinals</option><option value="17">Week 17 · Championship</option></select></label>
+    </div>
+    <div id="selected-matchup" class="selected-matchup" aria-labelledby="hub-heading"><p>Loading your matchup…</p></div>
+    <div class="hub-actions"><button id="open-selected-matchup" disabled>View matchup &amp; players</button><a class="secondary-action" href="#lineup">Team roster</a></div>
+    <p class="helper">Actual best-ball points decide the winner. <a href="#rules">What is best ball?</a></p>
+  </section>
+  <div class="sync-bar"><button id="refresh" class="secondary-button" title="Reloads the saved snapshot; does not fetch new ESPN source data">Reload snapshot</button><p id="status" role="status">Loading ESPN snapshot…</p></div>
+  <section id="lineup" class="panel" aria-labelledby="lineup-heading">
+    <p class="eyebrow">SELECTED TEAM</p><h2 id="lineup-heading">Team roster</h2>
+    <p id="roster-context"></p><p id="team-status"></p>
+    <p class="helper">Final player scores lock in; best-ball lineups can still change. Weekly baselines remain visible for comparison. * means a conditional estimate.</p>
+    <div class="table-wrap"><table class="roster-table" role="table">
+      <caption class="sr-only">Selected team roster</caption>
+      <thead role="rowgroup"><tr role="row"><th scope="col">Slot</th><th scope="col">Player</th><th scope="col">Status</th><th scope="col">Est. finish</th><th scope="col">Actual</th></tr></thead>
+      <tbody id="players" role="rowgroup"></tbody>
+    </table></div>
+  </section>
+  <div class="section-heading"><h2>The playoff bracket</h2><span class="season-label">All 8 seeds · no reseeding</span></div>
+  <p class="helper">Tap to compare players. * = known projections only; full details inside.</p>
+  <section aria-label="Playoff bracket" id="bracket" class="bracket" tabindex="-1"></section>
+  <section class="panel" id="game-tracker"><h2>NFL game tracker</h2><p class="helper">Games for the selected week. Scores reflect the published snapshot, not a direct live connection.</p><div id="games"></div></section>
+  <section class="panel" id="rules" aria-labelledby="rules-heading">
+    <p class="eyebrow">THE FORMAT</p><h2 id="rules-heading">Best ball, explained</h2>
+    <p>Each week, the app picks the <strong>highest-scoring legal lineup</strong> from each frozen roster using actual NFL stats and your league’s scoring. You don’t set starters here: a bench player who outscores a starter can automatically count instead.</p>
+    <div class="rule-slots">1 QB · 2 RB · 2 WR · 1 TE · 1 FLEX (RB/WR/TE) · 1 D/ST · 1 K</div>
+    <p>Each player counts once. All roster players, including bench and IR, remain eligible. Required slots are filled even when points are negative. The projected lineup is only a preview; <strong>actual best-ball scores determine the winner.</strong></p>
+    <details><summary>Why this replacement bracket?</summary><p>This independent replacement was created because the league couldn’t start its playoffs in ESPN. You confirmed an eight-team championship with no byes. The ESPN export contains no configured playoff bracket; this is the approved replacement format, not an ESPN-confirmed schedule. All eight frozen rosters participate.</p></details>
+    <details><summary>Scoring, dates &amp; advancement</summary><ul>
+      <li>Seeds follow the supplied standings. Week 15 quarterfinals are 1 vs 8, 4 vs 5, 2 vs 7 and 3 vs 6. Week 16 pairs the winners of 1/8 and 4/5, and the winners of 2/7 and 3/6. Their winners meet in Week 17. No team advances automatically; there are no byes.</li>
+      <li>All 55 imported scoring rules and position modifiers apply. Downloaded rosters stay frozen; subsequent adds and drops do not change them.</li>
+      <li>Winners advance only when the week’s games are final, both rosters have verified stats and all starting slots are filled. Ties need a commissioner decision; none is invented.</li>
+      <li>Scores and advancement remain subject to stat corrections. Missing actual stats can block advancement until verified.</li>
+    </ul></details>
+    <details><summary>Missing projections, IR &amp; stale data</summary><p>A dash is unknown or not started—not a confirmed zero. An asterisk means a projected total includes known values only. We try a matching ESPN player-card projection, never old-season values or invented zeros.</p><p>IR labels use fetched ESPN injury statuses. IR is a likely explanation for some missing projections, not an ESPN-confirmed omission rule. Other, unknown and conflicting statuses are distinguished in player and source details.</p><p>The bar uses the latest available saved estimate, labeled with its as-of time—even after 30 minutes. Age alone does not invalidate it or make it live. Missing or invalid timestamps and unverified source data still block percentages.</p></details>
+    <details><summary>How projected finishes move</summary><p>The headline is an estimated finish, not the original weekly projection. Verified final scores lock in exactly. Live estimates combine verified points with projected remaining production; defense uses a separate blend. Best-ball slots are reselected across the frozen roster, so an underperformer can be replaced by a bench player.</p><p>The weekly baseline stays visible for comparison. If an actual is unverified, a usable weekly projection may be held unchanged as an explicit assumption; a player without usable inputs is excluded from the conditional estimate, never assigned a made-up zero. A verified live score without a usable remaining projection or clock blocks that finish estimate. Official results still require verified actuals.</p></details>
+    <details><summary>How win estimates work</summary><p>When saved inputs are verified, an experimental model simulates 5,000 outcomes per team using weekly projections, your scoring rules and regular-season player variability, choosing a legal best-ball lineup each time. It is not calibrated or official ESPN odds.</p><p>Completed scores stay fixed; live estimates use remaining game time, with a separate defense adjustment. The model assumes independent, normally distributed scores, does not model injuries or player/game correlations, and uses a documented variability fallback for sparse history. If known players can fill every legal slot but a potentially relevant player lacks a projection, only an explicitly conditional known-player scenario may be shown. It omits named uncertain players without declaring them unavailable or assigning zero projections. Missing actual stats, an unfilled actual lineup, unverified provenance or an absent live clock block the actual-based estimate. For genuine scheduled matchups, a separately labeled score-aware conditional scenario may use verified final/live scores, hold weekly forecasts for named unverified actuals, and disclose exclusions. It never changes official actuals or advances a team. If that is not usable, valid complete weekly projected lineups may support the last-resort projection-only fallback. It ignores all actual scores and assumes independent normal team totals, with standard deviation max(15 points, 25% of each absolute projected total). This is an uncalibrated modeling choice; totals alone do not uniquely determine odds. Missing projections are excluded, never made zero. The continuous model does not estimate exact ties. Invalid or incomplete projected lineups remain blocked. Unknown opponents never get estimates. Older valid estimates remain historical, as-of estimates—not current forecasts. A missing projection on a player with no eligible starting slot does not by itself block a scenario. Final ties do not pick a winner.</p></details>
+  </section>
+</main>
+<dialog id="comparison" aria-labelledby="comparison-title">
+  <div class="dialog-header"><div class="dialog-bar"><h2 id="comparison-title">Matchup breakdown</h2><button id="close-comparison" autofocus aria-label="Close matchup breakdown">Close ✕</button></div><nav class="dialog-nav" id="comparison-nav" aria-label="Matchup teams"></nav></div>
+  <div id="comparison-content"></div>
+</dialog>
+<footer>Independent league dashboard · Not affiliated with ESPN · Public data may be delayed.</footer>
+</body>
+</html>
